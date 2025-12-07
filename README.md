@@ -1,8 +1,11 @@
 # the_dynmic_state_shard
 
-## State management and performance.
-- This app uses a single immutable object `AppState` as a state object, which includes the lists of `Task`s . 
-- The `Task` and `AppState` classes are generated with a copyWith method from freezed which is used for copy data from the older state into a new one with the necessary changes.
+## State Management and Performance
 
-- In order to avoid unecessary widget rebuilds, we leverage on provider's select method which allows us to listen to specific parts of our state to avoid unessary rebuilds.
+- The app uses a single immutable AppState object to represent the entire application state, including the full list of Task objects.
 
+- Both Task and AppState are generated with Freezed, giving us a copyWith method that makes it easy to create a new state based on the previous one while keeping immutability intact.
+
+- To prevent unnecessary widget rebuilds, the UI uses Provider’s select method. This allows a widget to subscribe to only the specific field it cares about, instead of listening to changes in the entire state object.
+
+- As a result, UI elements like the title bar never rebuild when tasks are added or updated, even though the overall application state has changed.
